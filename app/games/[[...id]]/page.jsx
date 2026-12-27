@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { readRun, runs } from '../../runs.mjs'
-import { cost, date, duration, number, gamePath } from '../../format.mjs'
+import { checks, unrankedReason } from '../../rankings.mjs'
+import { runCost, date, duration, number, gamePath } from '../../format.mjs'
 import Gallery from '../../gallery'
 
 export const dynamicParams = false
@@ -49,10 +50,10 @@ export default async function Game({ params }) {
     )
   }
   const stats = [
-    ['Playtest rank', g.rank ? '#' + g.rank : 'Unranked'],
+    ['Playtest rank', unrankedReason(g, 'rank') || '#' + g.rank],
     ['Elapsed', duration(g.seconds)],
     ['Tokens', number(g.tokens)],
-    ['Cost', cost(g.usd)],
+    ['Cost', runCost(g)],
     ['Subagents', number(g.agents)],
     ['Peak agents', number(g.peakAgents)],
     ['Input', number(g.inputTokens)],
@@ -93,7 +94,7 @@ export default async function Game({ params }) {
         </dl>
         <p className="note">
           Input includes cache hits. Output includes reported reasoning. Missing measurements appear
-          as a dash.
+          as a dash. {g.usd != null && !g.costVerified && 'The cost is an estimate.'}
         </p>
         <div className="pair">
           <section>
@@ -111,6 +112,27 @@ export default async function Game({ params }) {
             <p>{g.stop}</p>
           </section>
         </div>
+      </section>
+      <section className="section">
+        <div className="section-head">
+          <h2>Play checks</h2>
+          <a href="/how-it-works/#reviews">
+            {g.rulesVersion ? 'Rules v' + g.rulesVersion : 'How we judge'} →
+          </a>
+        </div>
+        <ul className="checklist">
+          {Object.entries(checks).map(([key, label]) => {
+            const value = g.checks?.[key]
+            return (
+              <li key={key}>
+                {label}{' '}
+                <strong data-result={String(value)}>
+                  {value == null ? 'Pending' : value ? 'Pass' : 'Fail'}
+                </strong>
+              </li>
+            )
+          })}
+        </ul>
       </section>
       <section className="section pair">
         <section>

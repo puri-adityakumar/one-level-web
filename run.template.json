@@ -25,5 +25,14 @@
   "finishedAt": null,
   "rank": null,
   "media": [],
-  "decisions": null
+  "decisions": null,
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": null,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
 }

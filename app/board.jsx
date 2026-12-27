@@ -1,20 +1,42 @@
 'use client'
 import { useState } from 'react'
-import { cost, date, duration, gamePath, number, ordered } from './format.mjs'
+import { date, duration, gamePath, number, ordered, runCost } from './format.mjs'
+import { boards, standings } from './rankings.mjs'
 
 export default function Board({ games, full = false, hasResults = games.length > 0 }) {
-  const [sort, setSort] = useState('rank')
+  const [key, setKey] = useState('rank')
+  const [sort, setSort] = useState('place')
   const [query, setQuery] = useState('')
-  const matches = games.filter((game) =>
-    [game.model, game.title, game.harness, game.provider]
-      .join(' ')
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
+  const ranked = standings(games, key)
+  const matched = ranked.filter(
+    ({ game, place }) =>
+      (full || (place !== null && place <= 5)) &&
+      [game.model, game.title, game.harness, game.provider]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   )
-  const visible = ordered(matches, sort)
+  const visible = sort === 'place' ? matched : ordered(matched, sort, (row) => row.game)
   return (
     <>
-      {full && games.length > 0 && (
+      <div role="group" aria-label="Leaderboard" className="board-switch">
+        {Object.entries(boards).map(([value, { label }]) => (
+          <button
+            key={value}
+            aria-pressed={key === value}
+            onClick={() => {
+              setKey(value)
+              setSort('place')
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="criterion" aria-live="polite">
+        {boards[key].description}
+      </p>
+      {full && hasResults && (
         <div className="filters">
           <input
             type="search"
@@ -26,66 +48,81 @@ export default function Board({ games, full = false, hasResults = games.length >
           <label>
             Sort by{' '}
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="rank">Playtest rank</option>
+              <option value="place">Rank</option>
               <option value="finishedAt">Most recent</option>
               <option value="seconds">Shortest run</option>
               <option value="usd">Lowest cost</option>
               <option value="tokens">Fewest tokens</option>
+              <option value="agents">Fewest helpers</option>
             </select>
           </label>
         </div>
       )}
-      <div className="scroll" role="region" tabIndex={0} aria-label="Game rankings">
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Game</th>
-              <th>Model</th>
-              {full && (
-                <>
-                  <th>Finished</th>
-                  <th>Harness</th>
-                </>
-              )}
-              <th>Time</th>
-              <th>Tokens</th>
-              {full && <th>Helpers</th>}
-              <th>Cost</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map((g) => (
-              <tr key={g.id}>
-                <td>{g.rank == null ? '—' : '#' + g.rank}</td>
-                <th scope="row">
-                  <a href={gamePath(g)}>{g.title}</a>
-                </th>
-                <td>{g.model}</td>
+      {!!visible.length && (
+        <div className="scroll rank-table" role="region" tabIndex={0} aria-label="Game rankings">
+          <table aria-label={boards[key].label}>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Game</th>
+                <th>Model</th>
+                <th className={key === 'seconds' ? 'selected-stat' : ''}>Time</th>
+                <th className={key === 'usd' ? 'selected-stat' : ''}>Cost</th>
+                <th>Tokens</th>
                 {full && (
                   <>
-                    <td>{date(g.finishedAt)}</td>
-                    <td>
-                      {g.harness} {g.harnessVersion}
-                    </td>
+                    <th>Helpers</th>
+                    <th>Finished</th>
+                    <th>Harness</th>
                   </>
                 )}
-                <td>{duration(g.seconds)}</td>
-                <td>{number(g.tokens)}</td>
-                {full && <td>{number(g.agents)}</td>}
-                <td>{cost(g.usd)}</td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {visible.map(({ game: g, place, reason }) => (
+                <tr key={g.id}>
+                  <td>{place == null ? '—' : '#' + place}</td>
+                  <th scope="row">
+                    <a href={gamePath(g)}>{g.title}</a>
+                    {reason && <span className="reason">{reason}</span>}
+                  </th>
+                  <td>{g.model}</td>
+                  <td className={key === 'seconds' ? 'selected-stat' : ''}>
+                    {duration(g.seconds)}
+                  </td>
+                  <td className={key === 'usd' ? 'selected-stat' : ''}>{runCost(g)}</td>
+                  <td>
+                    {number(g.tokens)}
+                    <span className="mobile-unit"> tokens</span>
+                  </td>
+                  {full && (
+                    <>
+                      <td>
+                        {number(g.agents)}
+                        <span className="mobile-unit">
+                          {' '}
+                          {g.agents === 1 ? 'helper' : 'helpers'}
+                        </span>
+                      </td>
+                      <td>{date(g.finishedAt)}</td>
+                      <td>
+                        {g.harness} {g.harnessVersion}
+                      </td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {!visible.length && (
         <p className="empty" role="status">
           {!hasResults
-            ? 'The first playtest will open the leaderboard.'
+            ? 'No games have been published yet.'
             : full
               ? 'No games match your search.'
-              : 'Published games are waiting for a playtest rank.'}
+              : 'No games qualify for this leaderboard yet.'}
         </p>
       )}
     </>

@@ -10,4 +10,14 @@ The creator plays the game and comments on the experience. A separate frontier m
 
 This is a look at what happened in a particular run. Spend, code volume, visual effects and team size earn no points.
 
-The creator's playtest order determines the leaderboard. Each row represents a particular game. We leave unranked games visible. The independent code review supplies evidence and recommendations without a numerical grade. See the [illustrated method](app/how-it-works/page.jsx) for the full process.
+## Leaderboards · rules v0.0.1
+
+The creator checks whether a player can start unaided, use the controls and camera, understand the goal, reach an ending and restart. Every game must pass all five checks to qualify. A failed or pending check keeps the game visible in the archive with its review. The independent reviewer reports evidence and can prompt a retest.
+
+- **Best game** asks which of two individual games the creator would recommend first. Compare each new game with the middle of the existing order, then narrow the range until it fits. Allow ties. Publish the reason in the play notes.
+- **Most affordable** compares verified total build charges in US dollars. Estimates and partial bills cannot earn a cost placement.
+- **Fastest build** compares elapsed wall seconds for the whole team, including interruptions.
+
+Each board uses its own measurements. A missing comparison or measurement affects only its own board. Ties share the same place and the next place counts everyone ahead. Rankings compare individual attempts under the same rules. Provider, hardware and harness conditions can differ, so these results apply to the individual run.
+
+See the [illustrated method](app/how-it-works/page.jsx) and [release policy](VERSIONING.md).

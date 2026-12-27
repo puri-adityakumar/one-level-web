@@ -1,3 +1,4 @@
+import { checks, standings } from './rankings.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -26,7 +27,19 @@ const numbers = [
   'cachedTokens',
   'peakAgents',
 ]
-const fields = [...labels, ...numbers, 'source', 'play', 'decisions', 'finishedAt', 'rank', 'media']
+const fields = [
+  ...labels,
+  ...numbers,
+  'source',
+  'play',
+  'decisions',
+  'finishedAt',
+  'rank',
+  'media',
+  'checks',
+  'costVerified',
+  'rulesVersion',
+]
 const filename = /^[a-z0-9][a-z0-9-]*\.json$/
 const text = (s) => typeof s === 'string' && s.trim().length > 0
 
@@ -119,7 +132,37 @@ export function parseRun(file, data) {
     )
       fail('finishedAt')
   }
-  const result = { id, rank: null, decisions: null, media: [], finishedAt: null, ...data }
+  if (
+    data.rulesVersion !== undefined &&
+    (typeof data.rulesVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.rulesVersion))
+  )
+    fail('rulesVersion')
+  if (data.checks !== undefined) {
+    if (
+      !data.checks ||
+      typeof data.checks !== 'object' ||
+      Array.isArray(data.checks) ||
+      Object.keys(data.checks).length !== Object.keys(checks).length ||
+      Object.keys(checks).some((k) => ![true, false, null].includes(data.checks[k]))
+    )
+      fail('checks')
+    if (!data.rulesVersion) fail('rulesVersion')
+    if (data.rank != null && Object.values(data.checks).some((v) => v !== true)) fail('rank')
+  } else if (data.rulesVersion) fail('checks')
+  if (data.costVerified !== undefined && typeof data.costVerified !== 'boolean')
+    fail('costVerified')
+  if (data.costVerified && data.usd == null) fail('usd')
+  const result = {
+    id,
+    rulesVersion: null,
+    checks: null,
+    costVerified: false,
+    rank: null,
+    decisions: null,
+    media: [],
+    finishedAt: null,
+    ...data,
+  }
   validateMedia(result.media, fail)
   return result
 }
@@ -141,8 +184,13 @@ export function runs(root = process.cwd()) {
   const dir = path.join(root, 'results')
   if (!fs.existsSync(dir)) return []
   const time = (g) => (g.finishedAt ? Date.parse(g.finishedAt) : -Infinity)
-  return fs
+  const data = fs
     .readdirSync(dir)
     .map((file) => readRun(file, root))
     .sort((a, b) => time(b) - time(a) || b.id.localeCompare(a.id))
+  for (const { game, place } of standings(data, 'rank')) {
+    if (place !== null && game.rank !== place)
+      throw new Error('Inconsistent playtest rank for ' + game.id)
+  }
+  return data
 }

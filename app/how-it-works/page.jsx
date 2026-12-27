@@ -1,3 +1,5 @@
+import { version } from '../../package.json'
+import { checks, rulesVersion } from '../rankings.mjs'
 import Workflow from '../workflow'
 import { runs } from '../runs.mjs'
 import { gamePath } from '../format.mjs'
@@ -85,11 +87,37 @@ export default function Method() {
             identifies evidence, a strength, a useful fix and anything the reviewer could not
             verify.
           </p>
-          <h3>How ranking works</h3>
+          <h3>Five play checks</h3>
+          <p>Before a game can rank, the playtester must be able to do all five of these things.</p>
+          <ol>
+            {Object.entries(checks).map(([key, label]) => (
+              <li key={key}>{label}</li>
+            ))}
+          </ol>
           <p>
-            The creator sets the <a href="/leaderboard/">playtest order</a> for individual games.
-            The code review stands alongside it. Cost, token count, team size and visual effects
-            earn no points. Attempts without a rank stay visible below the ranked games.
+            We record a pass, a failure or a pending result for each check. A failed or missing
+            check keeps the attempt visible and unranked. The code reviewer can flag an issue for
+            the playtester to reproduce.
+          </p>
+          <h3>Three ways to compare</h3>
+          <p>
+            <strong>Best game.</strong> The creator compares two games at a time and answers “Which
+            would I recommend first?” The new game moves above or below the other game, or shares
+            its place. A written review explains the choice. Code review, spending, tokens and team
+            size earn no points.
+          </p>
+          <p>
+            <strong>Most affordable.</strong> We compare complete, verified costs in US dollars. An
+            estimate or a missing bill keeps a game out of this ranking alone.
+          </p>
+          <p>
+            <strong>Fastest build.</strong> We compare elapsed seconds, including interruptions. An
+            attempt without a measured time can still rank on the other boards.
+          </p>
+          <p>
+            Equal results share a place. Two games tied for first are followed by third place.
+            Searching or sorting the <a href="/leaderboard/">leaderboard</a> keeps these placements
+            intact.
           </p>
         </div>
       </section>
@@ -103,6 +131,19 @@ export default function Method() {
             </div>
           ))}
         </dl>
+      </section>
+      <section className="section story" id="versions">
+        <h2>Versions</h2>
+        <div>
+          <h3>
+            One Level v{version} · Rules v{rulesVersion}
+          </h3>
+          <p>
+            The first release uses the five play checks and three leaderboards. Every game records
+            the rules used for its review. When a change would make results incomparable, we start a
+            separate ranking group and keep older attempts in the archive.
+          </p>
+        </div>
       </section>
     </>
   )

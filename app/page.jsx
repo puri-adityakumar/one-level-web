@@ -1,5 +1,6 @@
 import { runs } from './runs.mjs'
-import { date, gamePath, ordered } from './format.mjs'
+import { date, gamePath } from './format.mjs'
+import { boardGames } from './rankings.mjs'
 import Board from './board'
 import Gallery from './gallery'
 import Workflow from './workflow'
@@ -56,21 +57,7 @@ export default function Home() {
             All results <span>→</span>
           </a>
         </div>
-        <Board
-          hasResults={games.length > 0}
-          games={ordered(games)
-            .filter((g) => g.rank != null)
-            .slice(0, 5)
-            .map(({ id, rank, title, model, seconds, tokens, usd }) => ({
-              id,
-              rank,
-              title,
-              model,
-              seconds,
-              tokens,
-              usd,
-            }))}
-        />
+        <Board games={boardGames(games, true)} hasResults={games.length > 0} />
       </section>
     </>
   )

@@ -7,6 +7,9 @@ export const cost = (n) =>
         minimumFractionDigits: 2,
         maximumFractionDigits: 4,
       })
+export function runCost(g) {
+  return (g.usd != null && !g.costVerified ? '≈' : '') + cost(g.usd)
+}
 export function duration(n) {
   if (n == null) return '—'
   const hours = Math.floor(n / 3600)
@@ -26,7 +29,7 @@ export function date(iso, time = false) {
   })
 }
 export const gamePath = (g) => '/games/' + g.id + '/'
-export function ordered(games, key = 'rank') {
+export function ordered(games, key = 'rank', select = (item) => item) {
   const value = (g) => (key === 'finishedAt' && g.finishedAt ? -Date.parse(g.finishedAt) : g[key])
-  return [...games].sort((a, b) => (value(a) ?? Infinity) - (value(b) ?? Infinity))
+  return [...games].sort((a, b) => (value(select(a)) ?? Infinity) - (value(select(b)) ?? Infinity))
 }

@@ -176,3 +176,54 @@ tbody td { font-variant-numeric: tabular-nums }
   .thumbnails button { min-height: 34px }
   footer { margin-top: 1.8rem }
 }
+.version { font: .78rem var(--mono); color: var(--muted) }
+.board-switch { display: flex; gap: .45rem; flex-wrap: wrap }
+.board-switch button { padding: .55rem .95rem; font-size: .92rem; border-color: var(--line); border-radius: 999px }
+.board-switch button:hover { border-color: var(--ink) }
+.board-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.criterion { color: var(--muted); font-size: .94rem; margin: .8rem 0 1.4rem }
+.reason { font-size: .78rem; font-weight: 500; display: block; margin-top: .2rem; color: var(--muted) }
+.selected-stat { color: var(--red); font-weight: 700 }
+.checklist { list-style: none; padding: 0; margin: 0; max-width: 44rem }
+.checklist li { display: flex; align-items: baseline; gap: 1.2rem; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .6rem 0 }
+.checklist strong { color: var(--muted); font: .8rem var(--mono); text-transform: uppercase }
+.checklist strong[data-result="true"] { color: #266438 }
+.checklist strong[data-result="false"] { color: var(--red) }
+@media (max-width: 680px) {
+  .board-switch { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem }
+  .board-switch button { line-height: 1.25; padding: .45rem .28rem; font-size: .79rem }
+  footer { flex-wrap: wrap; padding: .85rem 0 }
+}
+.mobile-unit { display: none }
+@media (max-width: 680px) {
+  .rank-table table, .rank-table tbody { display: block }
+  .rank-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .rank-table tbody tr {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas: 'place game time' '. model cost' '. harness tokens' '. date helpers';
+    border-top: 1px solid var(--line);
+    padding: .85rem 0;
+    column-gap: .35rem;
+  }
+  .rank-table tbody :is(th,td) {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: .8rem;
+  }
+  .rank-table tbody th { grid-area: game; font-size: .94rem }
+  .rank-table tbody td:first-child { grid-area: place; font-weight: 700; font-size: .94rem }
+  .rank-table tbody td:nth-child(3) { grid-area: model }
+  .rank-table tbody td:nth-child(4) { grid-area: time; text-align: right }
+  .rank-table tbody td:nth-child(5) { grid-area: cost; text-align: right }
+  .rank-table tbody td:nth-child(6) { grid-area: tokens; text-align: right }
+  .rank-table tbody td:nth-child(7) { grid-area: helpers; text-align: right }
+  .rank-table tbody td:nth-child(8) { grid-area: date }
+  .rank-table tbody td:nth-child(9) { grid-area: harness; text-align: left }
+  .rank-table tbody td:nth-child(n+6) { color: var(--muted); font-size: .75rem }
+  .mobile-unit { display: inline }
+}
