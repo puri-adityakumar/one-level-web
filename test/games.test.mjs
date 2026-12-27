@@ -13,31 +13,40 @@ function fixture(t) {
   return root
 }
 
-test('separate versions, teams and repeated runs without installing game packages', (t) => {
+test('one folder per run names the lead and distinct versioned helper models', (t) => {
   const root = fixture(t)
-  for (const [version, mode, id] of [
-    ['6', 'solo', 'first'],
-    ['6.3', 'solo', 'second'],
-    ['6.3', 'team', 'third'],
-    ['6.3', 'team', 'fourth'],
-    ['6.3-preview-2', 'solo', 'fifth'],
+  for (const [models, id] of [
+    ['astra-6', 'example'],
+    ['astra-6.3', 'example-02'],
+    ['astra-6.3+sol-6.2', 'example-03'],
+    ['astra-6.3+sol-6.2', 'example-04'],
+    ['deepseek-v4.1-flash-1214', 'another'],
+    ['glm-5.4', '2026-12-27-sample'],
   ]) {
-    const dir = prepare(root, ['example', version, mode, id])
+    const dir = prepare(root, [models, id])
     fs.writeFileSync(path.join(dir, 'package.json'), 'not executable')
-    assert.equal(archive(root).get(id), path.join(root, 'games', 'example', version, mode, id))
+    assert.equal(archive(root).get(id), path.join(root, 'games', models + '--' + id))
   }
-  assert.throws(() => prepare(root, ['other', '1', 'solo', 'second']), /Duplicate/)
-  fs.mkdirSync(path.join(root, 'games/example/6/team/second'), { recursive: true })
+  assert.throws(() => prepare(root, ['other-1', 'example']), /Duplicate/)
+  fs.mkdirSync(path.join(root, 'games/other-1--example'))
   assert.throws(() => archive(root), /Duplicate/)
 })
 
-test('reject ambiguous folders, path traversal, private files and symlinks', (t) => {
+test('require a version for every model and keep the run ID unambiguous', (t) => {
   const root = fixture(t)
-  const parts = ['example', '6.3', 'solo', 'test']
-  for (const [i, value] of ['../outside', '..', 'other', 'Bad Name'].entries()) {
-    assert.throws(() => prepare(root, parts.with(i, value)), /Invalid/)
+  for (const models of ['astra', 'astra-6+sol', 'team', 'astra-6+astra-6', 'astra-6+', '../x-1']) {
+    assert.throws(() => prepare(root, [models, 'example']), /model names/)
   }
-  const dir = prepare(root, parts)
+  for (const id of ['../outside', 'a--b', 'Bad Name', '']) {
+    assert.throws(() => prepare(root, ['astra-6', id]), /Invalid/)
+  }
+  fs.mkdirSync(path.join(root, 'games/astra/6.3/team/example'), { recursive: true })
+  assert.throws(() => archive(root), /MODELS/)
+})
+
+test('reject private files and symlinks', (t) => {
+  const root = fixture(t)
+  const dir = prepare(root, ['example-6.3', 'test'])
   for (const name of ['node_modules', '.env.local', 'TASK.md', 'receipt.json', 'events.ndjson', 'captures']) {
     const file = path.join(dir, name)
     fs.writeFileSync(file, 'private')
@@ -47,6 +56,6 @@ test('reject ambiguous folders, path traversal, private files and symlinks', (t)
   fs.symlinkSync(root, path.join(dir, 'linked'), 'dir')
   assert.throws(() => archive(root), /Unexpected/)
   fs.symlinkSync(root, path.join(root, 'games', 'alias'), 'dir')
-  assert.throws(() => prepare(root, ['alias', '2', 'team', 'new']), /plain directory/)
-  assert.equal(fs.existsSync(path.join(root, '2')), false)
+  assert.throws(() => prepare(root, ['other-2', 'new']), /plain directory/)
+  assert.equal(fs.existsSync(path.join(root, 'games/other-2--new')), false)
 })

@@ -1,5 +1,5 @@
-import { version } from '../../package.json'
-import { checks, rulesVersion } from '../rankings.mjs'
+import benchmark from '../../benchmark.json'
+import { checks } from '../rankings.mjs'
 import Workflow from '../workflow'
 import { runs } from '../runs.mjs'
 import { gamePath } from '../format.mjs'
@@ -133,15 +133,14 @@ export default function Method() {
         </dl>
       </section>
       <section className="section story" id="versions">
-        <h2>Versions</h2>
+        <h2>Benchmark version</h2>
         <div>
-          <h3>
-            One Level v{version} · Rules v{rulesVersion}
-          </h3>
+          <h3>One Level Lab v{benchmark.labVersion}</h3>
           <p>
-            The first release uses the five play checks and three leaderboards. Every game records
-            the rules used for its review. When a change would make results incomparable, we start a
-            separate ranking group and keep older attempts in the archive.
+            The lab version identifies the test setup used to run the models. Website changes and
+            new results leave this number unchanged. Each game keeps its original lab version when
+            known. If a change makes results incomparable, we start a new leaderboard group and
+            keep earlier attempts in the archive.
           </p>
         </div>
       </section>

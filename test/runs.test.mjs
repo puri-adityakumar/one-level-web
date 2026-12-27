@@ -32,6 +32,16 @@ const item = {
   source: null,
   play: null,
 }
+test('lab version comes from the run, independent of today’s benchmark and review rules', () => {
+  const meta = JSON.parse(fs.readFileSync('benchmark.json'))
+  assert.deepEqual(Object.keys(meta), ['labVersion'])
+  assert.match(meta.labVersion, /^\d+\.\d+\.\d+$/)
+  assert.equal(parseRun(f, item).labVersion, null)
+  assert.equal(parseRun(f, { ...item, labVersion: '0.0.0' }).labVersion, '0.0.0')
+  for (const labVersion of ['v1.0.0', '0.1', 1, 'latest']) {
+    assert.throws(() => parseRun(f, { ...item, labVersion }), /labVersion/)
+  }
+})
 test('a stopped run preserves unknowns and measured zeros', () => {
   const run = parseRun(f, item)
   assert.equal(run.agents, 0)

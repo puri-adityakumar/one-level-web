@@ -10,7 +10,9 @@ The creator plays the game and comments on the experience. A separate frontier m
 
 This is a look at what happened in a particular run. Spend, code volume, visual effects and team size earn no points.
 
-## Leaderboards · rules v0.0.1
+## Leaderboards
+
+The [current lab version](benchmark.json) identifies the test setup. Each result retains its original version when known. Compatible lab releases can share a leaderboard.
 
 The creator checks whether a player can start unaided, use the controls and camera, understand the goal, reach an ending and restart. Every game must pass all five checks to qualify. A failed or pending check keeps the game visible in the archive with its review. The independent reviewer reports evidence and can prompt a retest.
 

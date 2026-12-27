@@ -1,6 +1,6 @@
 # One Level
 
-A 3D game development test for AI models. [How it works](METHOD.md) · [Release policy](VERSIONING.md).
+A 3D game development test for AI models. [How it works](METHOD.md) · [Current lab version](benchmark.json) · [Benchmark releases](VERSIONING.md)
 
 This is the public Next.js site. Use Node 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run check` to validate published runs and build the static site in `out/`.
 
@@ -10,7 +10,7 @@ Keep private instructions, access tokens, raw transcripts and private footage ou
 
 ## Publish a run
 
-Each approved source snapshot lives in [the games archive](games/README.md) under its model family, version, team mode and unique run ID. Keep all reviewed submissions on main. Only the website is built by the root package.
+Each approved source snapshot has one [game folder](games/README.md) on main. Include every distinct model and its version in the name, for example `games/astra-6.3+sol-6.2--harbor/`. The result for that example is `results/harbor.json`.
 
 Copy [the blank record](run.template.json) to `results/YYYY-MM-DD-run-name.json` and fill it out. Create the directory if needed. All text fields require a value. Use plain language for unavailable reviews and explain interruptions. Check the finished record before adding it to the public repository.
 
@@ -27,6 +27,7 @@ The overview features the latest reviewed attempt by UTC finish time. The galler
 ## Add the new review fields
 
 - Set `finishedAt` to the UTC finish time, for example `2026-12-27T09:30:00.000Z`. Undated legacy entries follow dated ones.
+- Keep the original `labVersion` from the test receipt. Use `null` for an unknown release. The current version in `benchmark.json` only describes the lab today.
 - Record the applicable `rulesVersion` and mark the five entries in `checks` true, false or null for pass, fail or pending. Each must pass for a game to rank. Entries without a ruleset or with different rules remain visible and unranked.
 - Set `rank` to the creator's head-to-head recommendation placement or null while pending. Rankings start at 1. Equal preferences share a place and consume both positions, as in 1, 1, 3. Update affected records together. The independent code review stays separate.
 - Set `costVerified` to true only after reconciling the complete build cost. A known estimate is displayed with ≈. Unverified amounts stay out of Most affordable. A missing time only affects Fastest build. Use null for unknown values.

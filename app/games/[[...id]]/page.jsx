@@ -70,6 +70,7 @@ export default async function Game({ params }) {
         <h1>{g.title}</h1>
         <p>
           {g.model} · <time dateTime={g.finishedAt || undefined}>{date(g.finishedAt, true)}</time>
+          {g.labVersion && <> · <a href="/how-it-works/#versions">Tested with Lab v{g.labVersion}</a></>}
         </p>
         <div className="links">
           {g.play && (
@@ -117,7 +118,7 @@ export default async function Game({ params }) {
         <div className="section-head">
           <h2>Play checks</h2>
           <a href="/how-it-works/#reviews">
-            {g.rulesVersion ? 'Rules v' + g.rulesVersion : 'How we judge'} →
+            How we judge →
           </a>
         </div>
         <ul className="checklist">

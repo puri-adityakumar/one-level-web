@@ -1,28 +1,28 @@
 # Reviewed game source
 
-Each reviewed attempt has one permanent folder on the website's main branch.
+Each reviewed run has one folder directly under `games/`. Read the name from left to right. The lead model comes first, followed by each distinct helper model, then the run ID after `--`.
+
+These examples illustrate the naming convention.
 
 ```text
-games/<model-family>/<model-version>/<solo-or-team>/<run-id>/
+games/
+  astra-6--lantern/
+  astra-6.3--lantern-02/
+  astra-6.3+sol-6.2--harbor/
+  deepseek-v4.1-flash-1214--comet/
+  glm-5.4--summit/
 ```
 
-For example, a model called Example could have the following submissions.
+Keep the exact model number, including the decimal point and any variant or revision. Join different models with `+`. For an Astra 6.3 lead with three Sol 6.2 helpers, include `sol-6.2` once. Record the helper count, roles and reasoning settings in the result. If every agent uses the same model, its name appears once.
 
-```text
-example/
-  6/solo/2026-12-01-lantern/
-  6.3/solo/2026-12-02-comet/
-  6.3/team/2026-12-02-harbor/
-  6.3/team/2026-12-02-harbor-02/
-```
-
-Use a stable lowercase family slug. Preserve the version, variant and model revision in one segment such as `4.1-flash-1214`. Group by the lead model. Use `team` when helpers participated. Record the exact model identifier, reasoning, provider and helper roles in the result. The run ID is unique across the archive and matches the filename in `results/` without `.json`. A retry gets a new ID.
+The run ID matches the filename in `results/` without `.json`. Use lowercase words or numbers separated by single hyphens. Every attempt needs a unique ID, even when the model or game title repeats.
 
 ## Add an approved submission
 
 1. Review the source, redistribution rights, credits and dependencies before adding anything to this public repository. A pushed branch is public even before merge.
-2. From the repository root run `npm run game:prepare -- example 6.3 solo 2026-12-02-comet`. It creates an empty folder and refuses duplicate IDs. Copy only approved files into that folder. Keep the original internal layout and any required assets, licenses, tests, build instructions and lockfiles.
-3. Leave out environment files, installed dependencies, raw captures, prompts and run records. Document any redactions. Keep the submitted gameplay intact. Check the diff and run `npm run check`. Automated checks catch common mistakes and cannot establish that a submission is safe to publish.
-4. Once the source is on main, link the matching result's `source` to the folder at its full Git commit ID. The result's `play` URL points to a separately hosted build. Do not import submissions into the site or execute them during the website build.
+2. From the root run `npm run game:prepare -- astra-6.3+sol-6.2 harbor` to create `games/astra-6.3+sol-6.2--harbor/`. For one model, use `npm run game:prepare -- astra-6.3 lantern`.
+3. Copy only approved files into the empty folder. Preserve the internal layout, assets, licenses, tests, build instructions and lockfiles. Exclude environment files, installed dependencies, raw captures, prompts and run logs. Document any redactions and keep the submitted gameplay intact.
+4. Check the diff and run `npm run check`. The checks catch common mistakes. Review the contents before pushing.
+5. Once the source lands on main, set the matching result's `source` to the folder permalink at its full Git commit ID. The `play` URL points to a separately hosted build.
 
-This repository's `games/` folder holds source. The website route under `app/games/` renders game reviews from the result records. The two have separate responsibilities.
+The website renders reviews from the result records. Its build never installs or runs submissions.

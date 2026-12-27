@@ -38,6 +38,7 @@ const fields = [
   'media',
   'checks',
   'costVerified',
+  'labVersion',
   'rulesVersion',
 ]
 const filename = /^[a-z0-9][a-z0-9-]*\.json$/
@@ -122,6 +123,11 @@ export function parseRun(file, data) {
   )
     fail('decisions')
   if (data.rank != null && (!Number.isSafeInteger(data.rank) || data.rank < 1)) fail('rank')
+  if (
+    data.labVersion != null &&
+    (typeof data.labVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.labVersion))
+  )
+    fail('labVersion')
   if (data.finishedAt != null) {
     const value = data.finishedAt
     if (
@@ -154,6 +160,7 @@ export function parseRun(file, data) {
   if (data.costVerified && data.usd == null) fail('usd')
   const result = {
     id,
+    labVersion: null,
     rulesVersion: null,
     checks: null,
     costVerified: false,

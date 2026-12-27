@@ -4,6 +4,7 @@ import { boardGames } from './rankings.mjs'
 import Board from './board'
 import Gallery from './gallery'
 import Workflow from './workflow'
+import benchmark from '../benchmark.json'
 
 export default function Home() {
   const games = runs()
@@ -12,7 +13,9 @@ export default function Home() {
     <>
       <section className={'intro' + (latest?.media.length ? ' featured' : '')}>
         <div className="overview">
-          <small>3D game development test</small>
+          <small>
+            3D game development test · <a href="/how-it-works/#versions">Lab v{benchmark.labVersion}</a>
+          </small>
           <h1>
             One Level<span>.</span>
           </h1>

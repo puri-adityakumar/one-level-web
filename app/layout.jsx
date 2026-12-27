@@ -3,7 +3,7 @@ import '@fontsource/space-grotesk/latin-700.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import '@fontsource/caveat/latin-600.css'
 import './style.css'
-import { version } from '../package.json'
+import benchmark from '../benchmark.json'
 import Nav from './nav'
 
 export const metadata = {
@@ -31,7 +31,7 @@ export default function Layout({ children }) {
               One Level
             </a>
             <a className="version" href="/how-it-works/#versions">
-              v{version}
+              Lab v{benchmark.labVersion}
             </a>
             <a href="https://github.com/puri-adityakumar/one-level-web">Site source ↗</a>
           </footer>
