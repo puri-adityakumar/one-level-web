@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBB — a tide theft</title>
+<style>
+:root{
+  --ink:#050b12; --moon:#e9eef5; --mist:#9fb0c2; --pearl:#8fe3e0; --gold:#d9b96a; --warn:#e0a060;
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua","Hoefler Text",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--moon);font-family:var(--sans);overflow:hidden;-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.overlay{position:absolute;inset:0;pointer-events:none}
+#fx-vignette{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%);opacity:.7}
+#fx-under{background:radial-gradient(ellipse at center,rgba(20,80,90,.18) 30%,rgba(4,30,40,.55) 100%);opacity:0;transition:opacity .25s}
+#fx-low{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(40,0,0,.75) 100%);opacity:0}
+#fx-flash{background:#000;opacity:0}
+
+#hud{position:absolute;inset:0;pointer-events:none;font-size:15px;opacity:0;transition:opacity .7s}
+#hud.on{opacity:1}
+#crosshair{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(233,238,245,.55);box-shadow:0 0 4px rgba(0,0,0,.8);transition:opacity .2s}
+#objective{position:absolute;left:36px;top:30px;max-width:420px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--mist);transition:opacity .5s}
+#objective .rule{display:block;width:44px;height:1px;background:var(--pearl);margin-bottom:10px;box-shadow:0 0 8px rgba(143,227,224,.6)}
+#objective b{display:block;color:var(--moon);font-weight:600;font-size:15px;margin-top:4px;letter-spacing:.18em}
+#timer{position:absolute;right:36px;top:30px;font-family:var(--mono);font-size:13px;color:var(--mist);letter-spacing:.1em;opacity:0;transition:opacity .5s}
+#timer b{color:var(--moon);font-weight:500}
+#prompt{position:absolute;left:50%;top:58%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 18px;border:1px solid rgba(233,238,245,.28);background:rgba(5,11,18,.55);opacity:0;transition:opacity .15s;white-space:nowrap}
+#prompt.show{opacity:1}
+#prompt kbd{font-family:var(--sans);font-weight:700;font-size:13px;padding:3px 8px;border:1px solid var(--pearl);border-radius:4px;color:var(--pearl);box-shadow:0 0 10px rgba(143,227,224,.35)}
+#prompt.warn kbd{border-color:var(--warn);color:var(--warn);box-shadow:0 0 10px rgba(224,160,96,.4)}
+#prompt span{letter-spacing:.04em}
+#subtitle{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);max-width:760px;text-align:center;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.45;color:var(--moon);text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);opacity:0;transition:opacity .35s;padding:0 20px}
+#hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);opacity:0;transition:opacity .4s;text-shadow:0 1px 6px #000;white-space:nowrap}
+#hint kbd{font-family:var(--sans);color:var(--moon);border:1px solid rgba(233,238,245,.4);border-radius:3px;padding:1px 6px;margin:0 2px;font-size:12px}
+#breath{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:260px;height:6px;background:rgba(233,238,245,.14);border-radius:3px;opacity:0;transition:opacity .3s}
+#breath .fill{height:100%;width:100%;background:var(--pearl);border-radius:3px;box-shadow:0 0 10px rgba(143,227,224,.6);transform-origin:left}
+#breath.low .fill{background:var(--warn);box-shadow:0 0 12px rgba(224,160,96,.7)}
+#breath .label{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:10px;letter-spacing:.3em;color:var(--mist)}
+#toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-family:var(--serif);font-size:34px;letter-spacing:.3em;text-transform:uppercase;color:var(--moon);text-shadow:0 0 24px rgba(143,227,224,.5),0 2px 8px #000;opacity:0;transition:opacity .6s;white-space:nowrap}
+
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(9,22,34,.86) 0%,rgba(4,9,15,.96) 100%);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;padding:24px}
+.screen.show{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+.screen.titlecard{background:radial-gradient(ellipse at 50% 42%,rgba(6,16,27,.62) 0%,rgba(4,9,15,.93) 78%)}
+.screen.titlecard h1,.screen.titlecard .tagline,.screen.titlecard .sub{text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 2px #000}
+.screen.titlecard .endings span{background:rgba(4,9,15,.6)}
+.screen.titlecard .foot{background:rgba(4,9,15,.6);padding:4px 12px;border-radius:4px}
+.screen.titlecard .controls{background:rgba(4,9,15,.66);padding:14px 22px;border-radius:6px}
+.screen *{pointer-events:auto}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,132px);letter-spacing:.38em;margin:0 0 0 .38em;line-height:1;color:var(--moon);text-shadow:0 0 40px rgba(143,227,224,.25)}
+.tagline{margin:18px 0 0;font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:var(--pearl)}
+.sub{margin:14px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--mist)}
+.rule{width:120px;height:1px;background:rgba(233,238,245,.3);margin:30px 0}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+button{font-family:var(--sans);font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:13px 26px;background:transparent;color:var(--moon);border:1px solid rgba(233,238,245,.35);cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s,color .15s}
+button:hover,button:focus-visible{border-color:var(--pearl);box-shadow:0 0 18px rgba(143,227,224,.25);outline:none}
+button.primary{background:var(--moon);color:var(--ink);border-color:var(--moon);font-weight:700}
+button.primary:hover,button.primary:focus-visible{background:#fff;box-shadow:0 0 26px rgba(233,238,245,.45)}
+.controls{margin-top:34px;display:grid;grid-template-columns:auto auto;gap:8px 34px;font-size:13.5px;color:var(--mist);letter-spacing:.03em}
+.controls b{color:var(--moon);font-weight:600;margin-right:10px;display:inline-block;min-width:96px}
+.endings{margin-top:30px;display:flex;gap:26px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.endings span{padding:6px 12px;border:1px solid rgba(233,238,245,.18)}
+.endings span.found{color:var(--gold);border-color:rgba(217,185,106,.55)}
+.foot{position:absolute;bottom:22px;font-size:11.5px;color:rgba(159,176,194,.7);letter-spacing:.06em}
+h2{font-family:var(--serif);font-weight:400;font-size:46px;letter-spacing:.3em;margin:0 0 0 .3em;text-transform:uppercase;color:var(--moon)}
+.ending-text{max-width:640px;text-align:center;font-family:var(--serif);font-size:21px;line-height:1.6;margin:22px 0 6px;color:var(--moon)}
+.stats{display:flex;gap:40px;margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.stats b{display:block;font-family:var(--mono);font-size:22px;color:var(--pearl);font-weight:500;margin-top:4px;letter-spacing:.04em}
+.settings{margin-top:24px;display:grid;grid-template-columns:auto auto;gap:14px 28px;align-items:center;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+.settings input[type=range]{width:200px;accent-color:var(--pearl)}
+.settings label{display:flex;gap:10px;align-items:center;letter-spacing:.08em}
+.settings select{font-family:var(--sans);font-size:14px;background:var(--ink);color:var(--moon);border:1px solid rgba(233,238,245,.35);padding:6px 10px;letter-spacing:.1em;text-transform:uppercase}
+.seg{display:flex;gap:6px}
+.seg button{padding:7px 12px;font-size:12px}
+.seg button.on{background:var(--pearl);color:var(--ink);border-color:var(--pearl)}
+#fps{position:absolute;left:8px;bottom:6px;font:11px var(--mono);color:#9fb0c2;opacity:.6;display:none}
+/* short windows: start at the top and scroll rather than centre content off both edges */
+@media (max-height:740px){
+  .screen{justify-content:flex-start;overflow-y:auto;padding:28px 24px}
+  h1{font-size:clamp(56px,9vw,96px)}
+  h2{font-size:34px;margin-bottom:6px}
+  .ending-text{font-size:16.5px;line-height:1.5;margin:14px 0 0;max-width:760px}
+  .rule{margin:16px 0}
+  .controls,.settings,.endings{margin-top:16px}
+  .stats{margin-top:12px}
+  .btns{margin-top:4px}
+  .foot{position:static;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" tabindex="0"></canvas>
+  <div id="fx-under" class="overlay"></div>
+  <div id="fx-vignette" class="overlay"></div>
+  <div id="fx-low" class="overlay"></div>
+  <div id="fx-flash" class="overlay"></div>
+  <div id="hud">
+    <div id="crosshair"></div>
+    <div id="objective"><span class="rule"></span><span id="objective-k">Goal</span><b id="objective-text"></b></div>
+    <div id="timer"><b id="timer-text">0:00</b></div>
+    <div id="prompt"><kbd id="prompt-key">E</kbd><span id="prompt-text"></span></div>
+    <div id="subtitle"></div>
+    <div id="hint"></div>
+    <div id="breath"><div class="fill"></div><div class="label">breath</div></div>
+    <div id="toast"></div>
+    <div id="fps"></div>
+  </div>
+
+  <div id="screen-loading" class="screen show" style="transition:opacity .6s">
+    <h1>EBB</h1>
+    <div class="tagline" id="loading-text">Lighting the lamps…</div>
+  </div>
+
+  <div id="screen-title" class="screen titlecard">
+    <h1>EBB</h1>
+    <div class="tagline">Get in. Take it. Get out.</div>
+    <div class="sub">A tide theft, in one drowning room.</div>
+    <div class="rule"></div>
+    <div class="btns">
+      <button id="btn-start" class="primary">Begin</button>
+      <button id="btn-controls">How to play</button>
+      <button id="btn-settings">Settings</button>
+    </div>
+    <div id="title-controls" class="controls" style="display:none">
+      <div><b>Move</b> W A S D</div><div><b>Interact</b> E</div>
+      <div><b>Look</b> Mouse, or arrow keys</div><div><b>Sprint</b> Shift</div>
+      <div><b>Jump · swim up</b> Space</div><div><b>Pause</b> Esc</div>
+      <div><b>Dive</b> C or Ctrl</div><div><b>Restart</b> R (while paused)</div>
+    </div>
+    <div id="title-endings" class="endings"></div>
+    <div class="foot">Original work · made with three.js · sound and textures generated in your browser</div>
+  </div>
+
+  <div id="screen-settings" class="screen">
+    <h2>Settings</h2>
+    <div class="rule"></div>
+    <div class="settings">
+      <label for="set-sens">Mouse sensitivity</label><input id="set-sens" type="range" min="0.3" max="2.5" step="0.05">
+      <label for="set-vol">Volume</label><input id="set-vol" type="range" min="0" max="1" step="0.02">
+      <label for="set-invert">Invert look</label><input id="set-invert" type="checkbox">
+      <label for="set-fov">Field of view</label><input id="set-fov" type="range" min="60" max="100" step="1">
+      <span>Camera motion</span><div class="seg" id="set-motion"><button data-v="full">Full</button><button data-v="reduced">Reduced</button></div>
+      <span>Graphics</span><div class="seg" id="set-quality"><button data-v="high">High</button><button data-v="medium">Medium</button><button data-v="low">Low</button></div>
+    </div>
+    <div class="btns" style="margin-top:34px"><button id="btn-settings-back" class="primary">Back</button></div>
+  </div>
+
+  <div id="screen-pause" class="screen">
+    <h2>Paused</h2>
+    <div class="rule"></div>
+    <div class="btns">
+      <button id="btn-resume" class="primary">Resume</button>
+      <button id="btn-restart">Restart</button>
+      <button id="btn-pause-settings">Settings</button>
+      <button id="btn-quit">Quit to title</button>
+    </div>
+    <div id="pause-controls" class="controls">
+      <div><b>Move</b> W A S D</div><div><b>Interact</b> E</div>
+      <div><b>Look</b> Mouse, or arrow keys</div><div><b>Sprint</b> Shift</div>
+      <div><b>Jump · swim up</b> Space</div><div><b>Restart</b> R</div>
+      <div><b>Dive</b> C or Ctrl</div><div><b>Resume</b> Esc</div>
+    </div>
+  </div>
+
+  <div id="screen-ending" class="screen">
+    <div class="tagline" id="ending-tag">Ending 1 of 3</div>
+    <h2 id="ending-title">The Custodian</h2>
+    <div class="ending-text" id="ending-text"></div>
+    <div class="stats" id="ending-stats"></div>
+    <div class="endings" id="ending-list"></div>
+    <div class="btns" style="margin-top:40px">
+      <button id="btn-again" class="primary">Play again</button>
+      <button id="btn-ending-title">Title screen</button>
+    </div>
+  </div>
+</div>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>

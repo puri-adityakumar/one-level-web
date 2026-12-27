@@ -1,0 +1,366 @@
+@font-face {
+  font-family: Outfit;
+  src: url(assets/outfit.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Kanit;
+  src: url(assets/kanit.woff2);
+  font-weight: 900;
+  font-style: italic;
+}
+:root {
+  --ink: #132238;
+  --yellow: #ffdc57;
+  --pad: clamp(16px, 3.5vh, 46px);
+}
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  font:
+    600 clamp(16px, 2.36vh, 26px) Outfit,
+    sans-serif;
+  color: white;
+  background: #17293f;
+}
+#symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+#view,
+#edge,
+#overlay,
+#loading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#edge {
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 56%, #21163436);
+}
+body.intro #edge {
+  background:
+    linear-gradient(90deg, #102439b5, transparent 58%), linear-gradient(0deg, #101d3038, transparent 38%);
+}
+#home {
+  position: absolute;
+  left: 8%;
+  top: 49%;
+  transform: translateY(-50%);
+  font-size: min(1vw, 1.65vh);
+}
+#logo {
+  position: relative;
+  left: -0.6em;
+  transform: rotate(-7deg);
+  margin-bottom: 3.2em;
+  filter: drop-shadow(0 0.38em 0 #132238);
+}
+#disc {
+  position: absolute;
+  width: 21em;
+  height: 21em;
+  left: 14em;
+  top: -4.9em;
+  transform: rotate(7deg);
+}
+h1,
+h2,
+.primary,
+#pop {
+  font-family: Kanit, Impact, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+h1 {
+  position: relative;
+  line-height: 0.728;
+  font-size: 12.2em;
+  letter-spacing: -0.023em;
+  transform: scaleY(1.13);
+  margin: 0;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.068em var(--ink);
+  text-shadow:
+    0 0.046em 0 var(--ink),
+    -0.026em 0.04em 0 var(--ink);
+}
+h1 span {
+  display: block;
+}
+h1 span:first-child {
+  margin-left: 0.105em;
+}
+h1 span:last-child {
+  color: var(--yellow);
+}
+#home p {
+  margin: 2.04em 0 1.25em;
+  font-size: 2.03em;
+  line-height: 1.18;
+  text-shadow: 0 2px 6px #10142eb3;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.14s,
+    filter 0.14s;
+}
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.13);
+}
+button:active {
+  transform: translateY(2px);
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+.primary {
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 1.48em;
+  height: 2.26em;
+  min-width: 8.15em;
+  gap: 0.48em;
+  box-shadow:
+    0 0.17em 0 #e98a23,
+    0 0.29em 0 var(--ink);
+  border-radius: 0.43em;
+  letter-spacing: 0.01em;
+  padding: 0 1em;
+}
+#start {
+  font-size: 2.46em;
+  padding: 0 0.83em;
+  min-width: 8.15em;
+}
+.primary svg {
+  height: 0.8em;
+  width: 0.8em;
+}
+kbd {
+  font: 700 0.84em Outfit;
+  display: inline-block;
+  padding: 0.11em 0.47em;
+  min-width: 1.65em;
+  text-align: center;
+  border: 1.5px solid currentColor;
+  border-bottom-width: 3px;
+  border-radius: 0.42em;
+  letter-spacing: 0.02em;
+}
+.primary kbd {
+  margin-left: 0.75em;
+  text-transform: none;
+  font-size: 0.49em;
+  border-color: #17274066;
+}
+#tools,
+#hud {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  display: flex;
+  gap: 0.56em;
+}
+#hud {
+  left: var(--pad);
+  right: calc(var(--pad) + 6.35em);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.panel,
+.round,
+#hint {
+  background: #10213ae8;
+  box-shadow:
+    0 0.16em 0.48em #13192a27,
+    inset 0 0 0 1px #ffffff20;
+  display: flex;
+  align-items: center;
+}
+.panel {
+  height: 2.64em;
+  padding: 0 1em;
+  gap: 0.6em;
+  border-radius: 0.94em;
+  font-weight: 700;
+}
+.round {
+  border-radius: 50%;
+  width: 2.64em;
+  height: 2.64em;
+}
+.round svg {
+  width: 1.23em;
+}
+#objective svg,
+#tally svg {
+  color: var(--yellow);
+}
+#objective svg {
+  width: 1.72em;
+  height: 1.72em;
+}
+#goal {
+  line-height: 1.1;
+}
+#bar {
+  display: flex;
+  gap: 0.24em;
+}
+#bar i {
+  height: 0.27em;
+  flex: 1;
+  background: #fffffe4d;
+  margin-top: 0.27em;
+  border-radius: 0.1em;
+}
+#bar i.got {
+  background: var(--yellow);
+}
+#bar i.lost {
+  background: #ff795d;
+}
+#timer {
+  font-size: 0.91em;
+  padding-left: 0.85em;
+  margin-left: 0.25em;
+  border-left: 1px solid #ffffff52;
+  color: #dcf9ff;
+  font-variant-numeric: tabular-nums;
+}
+#hint {
+  position: absolute;
+  bottom: 4.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.7em 1.24em;
+  border-radius: 0.92em;
+  white-space: nowrap;
+  gap: 0.54em;
+  font-size: 0.96em;
+}
+#hint span + span {
+  margin-left: 1.05em;
+}
+#hint b {
+  color: var(--yellow);
+}
+#pop {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  transform: translateX(-50%) rotate(-4deg);
+  font-size: 2em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #ffea75;
+  text-shadow: 0 0.08em 0 var(--ink);
+  -webkit-text-stroke: 0.075em var(--ink);
+  paint-order: stroke fill;
+}
+#overlay,
+#loading {
+  display: grid;
+  place-items: center;
+  background: #0d183d8f;
+}
+#overlay {
+  backdrop-filter: blur(5px);
+}
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 96vw;
+  text-align: center;
+}
+#overline {
+  color: var(--yellow);
+  font-size: 1em;
+  letter-spacing: 0.25em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: min(10vw, 13.7vh);
+  letter-spacing: -0.012em;
+  line-height: 0.93;
+  margin: 0.17em 0;
+  text-shadow: 0 0.06em var(--ink);
+  transform: rotate(-4deg);
+}
+#description {
+  font-size: 1.23em;
+  line-height: 1.45;
+  margin: 0.9em 0 1.38em;
+  text-shadow: 0 2px 3px #091125;
+}
+#results {
+  display: flex;
+  gap: 0.64em;
+  margin-bottom: 1.64em;
+}
+#results:empty {
+  display: none;
+}
+#results div {
+  padding: 0.72em 1.48em;
+  border-radius: 0.68em;
+  background: #102039da;
+  font-size: 1.26em;
+  font-weight: 800;
+}
+#results small {
+  display: block;
+  color: var(--yellow);
+  font-size: 0.54em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#restart {
+  margin-top: 1.45em;
+  padding: 0.38em 0.7em;
+  opacity: 0.9;
+}
+@media (max-aspect-ratio: 6/5) {
+  #home {
+    font-size: 1.29vw;
+  }
+  #hud,
+  #hint,
+  #tools {
+    font-size: 1.87vw;
+  }
+  #objective {
+    max-width: 45vw;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ebb",
+  "version": "1.0.0",
+  "description": "EBB — a tide theft in one drowning room. A first-person 3D game for the desktop browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "test:play": "node test/playthrough.cjs A",
+    "test:audit": "node test/audit.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

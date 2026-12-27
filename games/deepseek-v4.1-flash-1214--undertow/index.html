@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNDERTOW — The Moon Pearl Heist</title>
+  <meta name="description" content="A first-person 3D tide-heist. Take the Moon Pearl, outrun the rising sea, and light the beacon." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071322'/%3E%3Ccircle cx='32' cy='29' r='15' fill='%23f4fbff'/%3E%3Ccircle cx='37' cy='25' r='12' fill='%23071322'/%3E%3Cpath d='M6 44c8-5 14 5 22 0s14 5 22 0 8-2 8-2v16H6z' fill='%2357d6f2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="UNDERTOW game view"></canvas>
+
+    <!-- Screen-space atmosphere layers -->
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="underwater-tint" aria-hidden="true"></div>
+    <div id="hurt-tint" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="fade" aria-hidden="true"></div>
+    <div id="fade-text" aria-live="polite"></div>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="hidden" aria-live="off">
+      <div class="hud-top-left">
+        <div class="eyebrow" id="objective-eyebrow">The Heist</div>
+        <div class="objective" id="objective-text">Take the Moon Pearl from the altar.</div>
+        <div class="shards" id="shard-counter" title="Driftglass shards">
+          <span class="shard-label">Driftglass</span>
+          <span class="shard-icons">
+            <i class="shard-ico" data-i="0"></i><i class="shard-ico" data-i="1"></i><i class="shard-ico" data-i="2"></i>
+          </span>
+          <span class="shard-num" id="shard-num">0 / 3</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="timer-block">
+          <div class="eyebrow">Escape time</div>
+          <div class="timer" id="timer">0:00.0</div>
+        </div>
+        <div class="tide-block" id="tide-block">
+          <div class="tide-head">
+            <span class="eyebrow" id="tide-label">Tide</span>
+            <span class="tide-eta" id="tide-eta">—</span>
+          </div>
+          <div class="tide-bar"><div class="tide-fill" id="tide-fill"></div><div class="tide-peak"></div></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <div class="crosshair" id="crosshair"></div>
+      <div id="prompt" class="prompt hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
+
+      <div class="breath-wrap" id="breath-wrap">
+        <div class="breath-head"><span class="eyebrow">Breath</span><span id="breath-num">30</span></div>
+        <div class="breath-bar"><div class="breath-fill" id="breath-fill"></div></div>
+      </div>
+
+      <div class="controls-hint" id="controls-hint">
+        <span><b>WASD</b> move</span><span><b>Shift</b> sprint</span><span><b>Space</b> jump</span><span><b>E</b> interact</span><span><b>Esc</b> pause</span>
+      </div>
+    </div>
+
+    <!-- ===================== TITLE ===================== -->
+    <section id="screen-title" class="screen title-screen">
+      <div class="title-scrim"></div>
+      <div class="title-content">
+        <div class="title-left">
+          <div class="eyebrow gold">A one-level tide heist</div>
+          <h1 class="title">UNDER<span>TOW</span></h1>
+          <div class="title-rule"></div>
+          <p class="tagline">At the lowest tide, the Moon Shrine opens. Take the pearl from its altar — and the sea will want it back.</p>
+
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><b>Get in.</b> Descend the Ebb Causeway into the shrine.</div></div>
+            <div class="step"><span class="step-n">2</span><div><b>Take it.</b> Lift the Moon Pearl from the altar vault.</div></div>
+            <div class="step"><span class="step-n">3</span><div><b>Get out.</b> Outrun the tide, climb the shrine and light the cliff beacon.</div></div>
+          </div>
+
+          <div class="start-row">
+            <button id="btn-start" class="btn btn-primary" type="button">Begin the Descent <span class="key">Enter</span></button>
+            <div class="best-line" id="title-best">No escape recorded yet.</div>
+          </div>
+
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd><span>Move</span></div>
+            <div><kbd>Mouse</kbd><span>Look</span></div>
+            <div><kbd>Shift</kbd><span>Sprint</span></div>
+            <div><kbd>Space</kbd><span>Jump (hold for height) · swim up</span></div>
+            <div><kbd>C</kbd><span>Dive</span></div>
+            <div><kbd>E</kbd><span>Interact</span></div>
+            <div><kbd>Esc</kbd><span>Pause</span></div>
+            <div><kbd>M</kbd><span>Mute</span></div>
+          </div>
+          <div class="footnote">Desktop browser · mouse + keyboard · headphones recommended · if the mouse is not captured, drag to look or turn with ← →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PAUSE ===================== -->
+    <section id="screen-pause" class="screen overlay-screen hidden">
+      <div class="panel">
+        <div class="eyebrow gold">The tide waits for no one</div>
+        <h2 class="panel-title">Paused</h2>
+        <div class="panel-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume <span class="key">Click</span></button>
+          <button id="btn-restart" class="btn" type="button">Restart Run</button>
+          <button id="btn-quit" class="btn btn-ghost" type="button">Return to Title</button>
+        </div>
+        <div class="panel-row">
+          <button id="btn-mute" class="btn btn-small" type="button">Sound: On</button>
+          <button id="btn-motion" class="btn btn-small" type="button">Reduced Motion: Off</button>
+        </div>
+        <div class="panel-controls">
+          <div><kbd>W A S D</kbd> Move</div><div><kbd>Mouse</kbd> Look</div><div><kbd>Shift</kbd> Sprint</div>
+          <div><kbd>Space</kbd> Jump (hold) / swim up / hop</div><div><kbd>C</kbd> Dive</div><div><kbd>E</kbd> Interact</div>
+        </div>
+        <p class="panel-note">Drowning or falling sends you back to the last checkpoint. The tide recedes a little when it spits you back, but your clock keeps running.</p>
+      </div>
+    </section>
+
+    <!-- ===================== VICTORY ===================== -->
+    <section id="screen-victory" class="screen overlay-screen victory-screen hidden">
+      <div class="panel victory-panel">
+        <div class="eyebrow gold" id="victory-eyebrow">The tide took its due</div>
+        <h2 class="victory-title">ESCAPED</h2>
+        <p class="victory-sub">The beacon burns on the cliff. Behind you the sea closes over the Moon Shrine — and the Moon Pearl is yours.</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Escape time</div><div class="stat-val" id="v-time">0:00.0</div><div class="stat-note" id="v-record"></div></div>
+          <div class="stat"><div class="stat-label">Driftglass shards</div><div class="stat-val" id="v-shards">0 / 3</div><div class="stat-note" id="v-shard-names"></div></div>
+          <div class="stat"><div class="stat-label">Rank</div><div class="stat-val gold" id="v-rank">—</div><div class="stat-note" id="v-best">Best escape: —</div></div>
+        </div>
+        <div class="panel-actions victory-actions">
+          <button id="btn-again" class="btn btn-primary" type="button">Run Again <span class="key">Enter</span></button>
+          <button id="btn-title2" class="btn btn-ghost" type="button">Return to Title</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unsupported / loading notice -->
+    <div id="loading" class="loading">Lighting the braziers…</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
