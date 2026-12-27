@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check": "node --test test/*.test.mjs && next build"
+    "game:prepare": "node scripts/games.mjs prepare",
+    "check": "node scripts/games.mjs check && node --test test/*.test.mjs && next build"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.1",

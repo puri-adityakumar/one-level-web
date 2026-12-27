@@ -10,6 +10,8 @@ Keep private instructions, access tokens, raw transcripts and private footage ou
 
 ## Publish a run
 
+Each approved source snapshot lives in [the games archive](games/README.md) under its model family, version, team mode and unique run ID. Keep all reviewed submissions on main. Only the website is built by the root package.
+
 Copy [the blank record](run.template.json) to `results/YYYY-MM-DD-run-name.json` and fill it out. Create the directory if needed. All text fields require a value. Use plain language for unavailable reviews and explain interruptions. Check the finished record before adding it to the public repository.
 
 - Give the exact model, serving provider, harness, version and requested reasoning effort. Record separately reported reasoning tokens as part of total output, counting them once.
