@@ -1,0 +1,64 @@
+{
+  "labVersion": "0.0.1",
+  "model": "DeepSeek V4.1 Flash 1214",
+  "harness": "OpenCode",
+  "harnessVersion": "2.6.7",
+  "provider": "BaseTen via Hugging Face",
+  "reasoning": "max",
+  "title": "Undertow",
+  "setup": "One agent used browser tests, local development tools and a prepaid inference route. The estimated cost covers 167 recorded requests. No per-game spending ceiling was set.",
+  "process": "Take the pearl, then find higher ground. A rising sea turns a run across a gallery into a swim. The agent built the rooms, tide simulation, breath system, lighting and sound.",
+  "stop": "Completed",
+  "seconds": 4672,
+  "tokens": 57060615,
+  "inputTokens": 56632172,
+  "outputTokens": 428443,
+  "reasoningTokens": 241175,
+  "cachedTokens": 56489472,
+  "agents": 0,
+  "peakAgents": 1,
+  "usd": 0.970534968,
+  "playReview": "Human playtest pending.",
+  "reviewer": "Independent review pending",
+  "codeReview": "An automated route reached the beacon through five checkpoints. The gallery pictures show the same room at two water levels. The route used test controls, so an unaided finish still needs a human check.",
+  "source": "https://github.com/puri-adityakumar/one-level-web/tree/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/deepseek-v4.1-flash-1214--undertow",
+  "play": "https://puri-adityakumar.github.io/one-level-web/play/undertow/",
+  "finishedAt": "2026-12-27T15:45:12.954Z",
+  "rank": null,
+  "media": [
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/undertow-the-moon-pearl.webp",
+      "bytes": 106818,
+      "alt": "A glowing Moon Pearl floats between two braziers."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/undertow-before-the-flood.webp",
+      "bytes": 91444,
+      "alt": "Stairs and stone pillars before the Drowned Gallery fills."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/undertow-after-the-flood.webp",
+      "bytes": 75766,
+      "alt": "The same room underwater, with a breath meter."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/undertow-the-beacon.webp",
+      "bytes": 45532,
+      "alt": "Sparks rise from the beacon above the flooded shrine."
+    }
+  ],
+  "decisions": "https://github.com/puri-adityakumar/one-level-web/blob/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/deepseek-v4.1-flash-1214--undertow/DECISIONS.md",
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": null,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
+}

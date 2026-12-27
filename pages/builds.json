@@ -1,0 +1,36 @@
+{
+  "undertow": {
+    "summary": "Steal the Moon Pearl and climb a shrine as the rising tide swallows each floor.",
+    "controls": "WASD · Mouse · E to interact · Space to climb",
+    "files": [
+      "index.html", "styles.css", "src/main.js", "src/utils.js", "src/ui.js", "src/audio.js",
+      "src/player.js", "src/fx.js", "src/textures.js", "src/water.js", "src/world.js",
+      "vendor/three.module.min.js", "vendor/THREE-LICENSE.txt"
+    ]
+  },
+  "pearl-rush": {
+    "summary": "Pilot a tiny submarine through the reef. On the way home the bonus rings become your only safe passage.",
+    "controls": "WASD · Space to boost or slow time · E to take",
+    "files": [
+      "index.html", "style.css", "reef.js", "game.js", "hero.js", "world.js", "audio.js",
+      "dive.js", "effects.js", "vendor/three.module.min.js", "vendor/three.core.min.js",
+      "vendor/addons/utils/BufferGeometryUtils.js", "vendor/THREE-LICENSE.txt",
+      "vendor/barlow-latin-700-normal.woff2", "vendor/barlow-latin-900-normal.woff2",
+      "vendor/changa-one-latin-400-italic.woff2", "vendor/changa-one-LICENSE.txt", "vendor/barlow-LICENSE.txt"
+    ]
+  },
+  "sun-thief": {
+    "summary": "Jump across the sky shrines, steal the sun and fly home through a chain of glowing rings.",
+    "controls": "WASD · Space to jump · Enter to launch",
+    "files": [
+      "index.html", "style.css", "game.js", "assets/outfit.woff2", "assets/kanit.woff2",
+      "assets/kanit-license.txt", "assets/outfit-license.txt", "assets/three-license.txt"
+    ]
+  },
+  "ebb": {
+    "summary": "Decide the fate of a stolen pearl as the Low Chapel floods. Three choices lead to three endings.",
+    "controls": "WASD · Mouse · E to interact · C to dive",
+    "note": "The hosted copy closes the title menu on start and restart. The original remains in the source archive.",
+    "files": ["index.html", "THREE-LICENSE.txt"]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "labVersion": "0.0.1",
+  "model": "Astra 6.3 + Sol 6.2",
+  "harness": "Codex",
+  "harnessVersion": "0.180.0",
+  "provider": "OpenAI",
+  "reasoning": "high",
+  "title": "Pearl Rush",
+  "setup": "Astra led a four-agent Codex team in a fresh workspace. The totals include all three helpers. No per-run dollar charge was reported.",
+  "process": "Two Sol 6.2 agents on high effort modeled the submarine, props and reef. A third on medium effort made music and effects. Astra integrated the game and turned optional bonus rings into safe openings in the return current.",
+  "stop": "Completed",
+  "seconds": 1536,
+  "tokens": 13339440,
+  "inputTokens": 13244250,
+  "outputTokens": 95190,
+  "reasoningTokens": 19854,
+  "cachedTokens": 13031175,
+  "agents": 3,
+  "peakAgents": 4,
+  "usd": null,
+  "playReview": "Human playtest pending.",
+  "reviewer": "Independent review pending",
+  "codeReview": "The browser replay brought home all 16 shells with a full hull and then restarted. Simulation tests covered collisions and retries. An independent source review is pending.",
+  "source": "https://github.com/puri-adityakumar/one-level-web/tree/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/astra-6.3+sol-6.2--pearl-rush",
+  "play": "https://puri-adityakumar.github.io/one-level-web/play/pearl-rush/",
+  "finishedAt": "2026-12-27T14:52:43.306Z",
+  "rank": null,
+  "media": [
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/pearl-rush-six-in-a-row.webp",
+      "bytes": 76766,
+      "alt": "The yellow submarine breaks through a golden shell ring."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/pearl-rush-at-the-shrine.webp",
+      "bytes": 61272,
+      "alt": "A pink clam holds the Moon Pearl at the end of the reef."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/pearl-rush-the-camera-swings.webp",
+      "bytes": 60264,
+      "alt": "The camera turns when the submarine takes the pearl."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/pearl-rush-through-the-riptide.webp",
+      "bytes": 66002,
+      "alt": "A golden ring marks a gap in the red riptide."
+    }
+  ],
+  "decisions": "https://github.com/puri-adityakumar/one-level-web/blob/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/astra-6.3+sol-6.2--pearl-rush/DECISIONS.md",
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": null,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
+}

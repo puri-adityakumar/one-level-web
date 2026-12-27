@@ -1,0 +1,66 @@
+{
+  "labVersion": null,
+  "model": "GLM 5.4",
+  "harness": "OpenCode",
+  "harnessVersion": "2.6.7",
+  "provider": "BaseTen via Hugging Face",
+  "reasoning": "max",
+  "title": "EBB",
+  "setup": "Three helpers worked with the lead on the controller, sound and textures. Usage was confirmed for 582 of 591 requests. Those requests account for 181,209,690 input tokens, 1,276,861 output tokens and an estimated $39.58. Complete totals are unknown.",
+  "process": "A stolen pearl floods the Low Chapel. Keeping it, surrendering it or returning it lead to different endings. Three interrupted sessions resumed from their saved work. Elapsed time includes the interruptions and stalled tests.",
+  "stop": "Completed after three resumptions",
+  "seconds": 13408,
+  "tokens": null,
+  "inputTokens": null,
+  "outputTokens": null,
+  "reasoningTokens": null,
+  "cachedTokens": null,
+  "agents": 3,
+  "peakAgents": 4,
+  "usd": null,
+  "playReview": "Human playtest pending.",
+  "reviewer": "Independent review pending",
+  "codeReview": "In the original submission the title can cover the game after Begin. Pressing Escape and choosing Resume clears it. The hosted edition closes the menu on start and restart. The source link preserves the submitted build. The start check reflects that original.",
+  "source": "https://github.com/puri-adityakumar/one-level-web/tree/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/glm-5.4--ebb",
+  "play": "https://puri-adityakumar.github.io/one-level-web/play/ebb/",
+  "finishedAt": "2026-12-27T07:38:54.916Z",
+  "rank": null,
+  "media": [
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/ebb-the-low-chapel.webp",
+      "bytes": 74046,
+      "alt": "Torchlight illuminates the chapel columns at low tide."
+    },
+    {
+      "kind": "video",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/ebb-escape.mp4",
+      "bytes": 686591,
+      "poster": "https://puri-adityakumar.github.io/one-level-web/media/ebb-poster.webp",
+      "posterBytes": 56994,
+      "alt": "A walk through the Low Chapel and a dive after taking the pearl."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/ebb-at-the-altar.webp",
+      "bytes": 55414,
+      "alt": "The Ebb Pearl glows on its pedestal."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/ebb-beneath-the-surface.webp",
+      "bytes": 35506,
+      "alt": "The pearl lights the submerged chapel steps."
+    }
+  ],
+  "decisions": "https://github.com/puri-adityakumar/one-level-web/blob/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/glm-5.4--ebb/DECISIONS.md",
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": false,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
+}

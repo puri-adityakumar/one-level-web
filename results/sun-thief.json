@@ -1,0 +1,64 @@
+{
+  "labVersion": "0.0.1",
+  "model": "Astra 6.3",
+  "harness": "Codex",
+  "harnessVersion": "0.180.0",
+  "provider": "OpenAI",
+  "reasoning": "high",
+  "title": "Sun Thief",
+  "setup": "A single Codex agent worked in a fresh directory with browser testing available. The session reports token usage without a dollar charge for the run.",
+  "process": "The fox climbs floating shrines in daylight. Stealing the sun gives it wings for a moonlit flight home. The agent built both movement systems, the character, scenery and music.",
+  "stop": "Completed",
+  "seconds": 1397,
+  "tokens": 7654663,
+  "inputTokens": 7609622,
+  "outputTokens": 45041,
+  "reasoningTokens": 7015,
+  "cachedTokens": 7497278,
+  "agents": 0,
+  "peakAgents": 1,
+  "usd": null,
+  "playReview": "Human playtest pending.",
+  "reviewer": "Independent review pending",
+  "codeReview": "A timed keyboard replay collected 13 seals, failed an escape, retried and flew through all nine rings. It also tested restart. Human play and an independent source review are pending.",
+  "source": "https://github.com/puri-adityakumar/one-level-web/tree/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/astra-6.3--sun-thief",
+  "play": "https://puri-adityakumar.github.io/one-level-web/play/sun-thief/",
+  "finishedAt": "2026-12-27T14:50:23.390Z",
+  "rank": null,
+  "media": [
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/sun-thief-the-first-gate.webp",
+      "bytes": 96660,
+      "alt": "A fox faces a red gate and the first jump above the clouds."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/sun-thief-above-the-clouds.webp",
+      "bytes": 74724,
+      "alt": "A landing marker appears below the fox as it leaps between rooftops."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/sun-thief-the-last-leap.webp",
+      "bytes": 82964,
+      "alt": "The sun glows inside a shrine across the final gap."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/sun-thief-flying-home.webp",
+      "bytes": 49542,
+      "alt": "A winged fox glides toward golden rings in the moonlight."
+    }
+  ],
+  "decisions": "https://github.com/puri-adityakumar/one-level-web/blob/485cbaaaba058d715701cba3b8b23c7b990a70f6/games/astra-6.3--sun-thief/DECISIONS.md",
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": null,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
+}
