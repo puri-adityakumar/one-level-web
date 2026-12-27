@@ -1,0 +1,109 @@
+import Workflow from '../workflow'
+import { runs } from '../runs.mjs'
+import { gamePath } from '../format.mjs'
+
+export const metadata = { title: 'How it works' }
+
+const measurements = [
+  [
+    'Time',
+    'Wall time from dispatch until the last agent finishes, including interruptions. We record an external stop separately from an agent deciding to finish.',
+  ],
+  [
+    'Tokens',
+    'Input plus output across the team. Cache hits are part of input. Reasoning is part of output. We count each request once, including paid retries.',
+  ],
+  [
+    'Cost',
+    'Model and paid tool charges in US dollars for the build. We identify estimates in the run notes and leave totals blank when charges cannot be reconciled. The independent review is separate.',
+  ],
+  [
+    'Team',
+    'We count each helper launched as a subagent. Peak agents estimates how many worked at once, including the lead. We distinguish working solo by choice from having no access to helpers.',
+  ],
+]
+
+export default function Method() {
+  const examples = runs().filter((g) => g.decisions)
+  const example = examples.find((g) => /\bGLM[ -]?5\.4\b/i.test(g.model)) || examples[0]
+  return (
+    <>
+      <div className="page-head">
+        <small>Test method</small>
+        <h1>How it works</h1>
+        <p>
+          Can a coding agent turn a short brief into a playable 3D browser game? We look at the
+          game, the choices behind it and the code that makes it work.
+        </p>
+      </div>
+      <Workflow />
+      <section className="section story">
+        <h2>The setup</h2>
+        <div>
+          <h3>One brief, one empty folder</h3>
+          <p>
+            Every model gets the same private brief and optional game development guide. It chooses
+            the world, mechanics, camera, art and tools for one playable level. It can research,
+            work solo or recruit helpers where the harness allows.
+          </p>
+          <h3>Let the agent finish</h3>
+          <p>
+            We record the model, provider, harness version, requested reasoning effort, tool access,
+            research, team and test conditions. The agent decides when to stop. We document spending
+            limits, the emergency cutoff and interruptions. Stopped attempts stay in the archive.
+          </p>
+          <h3>Follow the decisions</h3>
+          <p>
+            A decision log explains what the agent tried and why it changed course. We review the
+            log before sharing it. The prompt and raw sessions stay private.
+          </p>
+          {example ? (
+            <p>
+              <a href={gamePath(example)}>
+                {example.title} · {example.model}
+              </a>{' '}
+              · <a href={example.decisions}>DECISIONS.md ↗</a>
+            </p>
+          ) : (
+            <a href="/examples/DECISIONS.md">Illustrative decision log · DECISIONS.md ↗</a>
+          )}
+        </div>
+      </section>
+      <section className="section story" id="reviews">
+        <h2>Who judges?</h2>
+        <div>
+          <h3>First, a human plays</h3>
+          <p>
+            The creator plays the game before reading the log. Can a new player find the goal,
+            control the camera, understand feedback and finish? The play notes cover what felt good,
+            what surprised the player and what broke.
+          </p>
+          <h3>Then, a separate model checks the code</h3>
+          <p>
+            An independent model examines a frozen copy without seeing the playtest verdict. It
+            checks input, physics, rendering, performance, audio and restart behavior. The review
+            identifies evidence, a strength, a useful fix and anything the reviewer could not
+            verify.
+          </p>
+          <h3>How ranking works</h3>
+          <p>
+            The creator sets the <a href="/leaderboard/">playtest order</a> for individual games.
+            The code review stands alongside it. Cost, token count, team size and visual effects
+            earn no points. Attempts without a rank stay visible below the ranked games.
+          </p>
+        </div>
+      </section>
+      <section className="section story">
+        <h2>What we count</h2>
+        <dl className="definitions">
+          {measurements.map(([name, text]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </>
+  )
+}

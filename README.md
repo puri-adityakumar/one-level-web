@@ -17,3 +17,35 @@ Copy [the blank record](run.template.json) to `results/YYYY-MM-DD-run-name.json`
 - Use wall-clock seconds and team-wide token and USD totals, excluding the later independent review. Include cached input in input tokens. Retain unknowns as null if provider accounting cannot be reconciled.
 - Count launched subagents in `agents`. Include the lead in `peakAgents`. A solo run with observed counts has zero helpers and one active agent at peak.
 - Put the human's impressions in `playReview`, the independent model's name in `reviewer` and its findings in `codeReview`. Run `npm run check` before publication.
+
+## Browse the archive
+
+The overview features the latest reviewed attempt by UTC finish time. The gallery accepts a maximum of four items and loads video on demand. The homepage shows up to five ranked games. The [full leaderboard](app/leaderboard/page.jsx) includes attempts without ranks and supports search and sorting. The static export also provides a chronological archive at `/games/`, one page per result at `/games/<id>/` and the illustrated method at `/how-it-works/`.
+
+## Add the new review fields
+
+- Set `finishedAt` to the UTC finish time, for example `2026-12-27T09:30:00.000Z`. Undated legacy entries follow dated ones.
+- Set `rank` to the creator's positive integer playtest placement, starting at 1. Leave it null for an unranked game. Ties appear in reverse finish order. The independent code review stays separate.
+- Set `decisions` to a reviewed public HTTPS link, null or `/decisions/<id>/DECISIONS.md` with a corresponding reviewed file under `public/decisions/<id>/`. The method page features a reviewed GLM 5.4 example when available, otherwise the latest shared log or a labeled fictional example.
+- Use permanent public HTTPS URLs without credentials or query strings. Keep the gallery in `media` under 1,500,000 bytes per game including video posters. Supply actual byte counts and descriptive alternatives. Leave the array empty when no captures are cleared. The first item is shown first.
+
+~~~json
+[
+  {
+    "kind": "image",
+    "src": "https://example.org/game/view.webp",
+    "bytes": 125000,
+    "alt": "The bridge leading out of the starting room"
+  },
+  {
+    "kind": "video",
+    "src": "https://example.org/game/clip.webm",
+    "bytes": 950000,
+    "poster": "https://example.org/game/poster.webp",
+    "posterBytes": 90000,
+    "alt": "Crossing the bridge before the doors close"
+  }
+]
+~~~
+
+The website needs no database credentials or storage keys. Upload reviewed media separately. Keep playable builds on a separate origin and link to them from the game record. A draft PR in this repository is already public.

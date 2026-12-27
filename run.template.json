@@ -21,5 +21,9 @@
   "reviewer": "",
   "codeReview": "",
   "source": null,
-  "play": null
+  "play": null,
+  "finishedAt": null,
+  "rank": null,
+  "media": [],
+  "decisions": null
 }

@@ -26,22 +26,52 @@ const numbers = [
   'cachedTokens',
   'peakAgents',
 ]
-const fields = [...labels, ...numbers, 'source', 'play']
+const fields = [...labels, ...numbers, 'source', 'play', 'decisions', 'finishedAt', 'rank', 'media']
+const filename = /^[a-z0-9][a-z0-9-]*\.json$/
+const text = (s) => typeof s === 'string' && s.trim().length > 0
 
 function link(s) {
-  if (typeof s !== 'string') return false
+  if (!text(s) || !s.startsWith('https://') || /[\s\\]/.test(s)) return false
   const url = URL.parse(s)
-  return url?.protocol === 'https:' && !url.username && !url.password
+  return url && !url.username && !url.password && !url.search
+}
+
+export const mediaBudget = 1_500_000
+export function mediaBytes(media) {
+  return media.reduce((total, m) => total + m.bytes + (m.posterBytes ?? 0), 0)
+}
+
+function validateMedia(media, fail) {
+  if (!Array.isArray(media) || media.length > 4) fail('media')
+  const size = (n) => Number.isSafeInteger(n) && n > 0
+  for (const item of media) {
+    if (
+      !item ||
+      !['image', 'video'].includes(item.kind) ||
+      !link(item.src) ||
+      !text(item.alt) ||
+      !size(item.bytes)
+    )
+      fail('media')
+    const keys = ['kind', 'src', 'alt', 'bytes']
+    if (item.kind === 'video') {
+      keys.push('poster', 'posterBytes')
+      if (!link(item.poster) || !size(item.posterBytes)) fail('poster')
+    }
+    if (Object.keys(item).some((k) => !keys.includes(k))) fail('media fields')
+  }
+  if (mediaBytes(media) > mediaBudget) fail('media budget')
 }
 
 export function parseRun(file, data) {
   const fail = (key) => {
     throw new Error('Check ' + key + ' in ' + file)
   }
-  if (!/^[a-z0-9][a-z0-9-]*\.json$/.test(file)) fail('filename')
+  if (!filename.test(file)) fail('filename')
   if (!data || typeof data !== 'object' || Object.keys(data).some((k) => !fields.includes(k)))
     fail('fields')
-  for (const k of labels) if (typeof data[k] !== 'string' || !data[k].trim()) fail(k)
+  const id = file.slice(0, -5)
+  for (const k of labels) if (!text(data[k])) fail(k)
   for (const k of numbers) {
     const x = data[k]
     if (x !== null && (!(k === 'usd' ? Number.isFinite(x) : Number.isSafeInteger(x)) || x < 0))
@@ -64,21 +94,55 @@ export function parseRun(file, data) {
     data.reasoningTokens > data.outputTokens
   )
     fail('reasoningTokens')
-  if (data.source !== null && !link(data.source)) fail('source')
-  if (data.play !== null && !link(data.play)) fail('play')
-  return { id: file.slice(0, -5), ...data }
+  if (
+    data.tokens !== null &&
+    data.inputTokens !== null &&
+    data.outputTokens !== null &&
+    data.tokens !== data.inputTokens + data.outputTokens
+  )
+    fail('tokens')
+  for (const k of ['source', 'play']) if (data[k] !== null && !link(data[k])) fail(k)
+  if (
+    data.decisions != null &&
+    data.decisions !== '/decisions/' + id + '/DECISIONS.md' &&
+    !link(data.decisions)
+  )
+    fail('decisions')
+  if (data.rank != null && (!Number.isSafeInteger(data.rank) || data.rank < 1)) fail('rank')
+  if (data.finishedAt != null) {
+    const value = data.finishedAt
+    if (
+      typeof value !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(value) ||
+      !Number.isFinite(Date.parse(value)) ||
+      new Date(value).toISOString() !== value.replace(/(\d\d:\d\d:\d\d)Z$/, '$1.000Z')
+    )
+      fail('finishedAt')
+  }
+  const result = { id, rank: null, decisions: null, media: [], finishedAt: null, ...data }
+  validateMedia(result.media, fail)
+  return result
 }
 
-export function runs() {
-  const dir = path.join(process.cwd(), 'results')
+export function readRun(file, root = process.cwd()) {
+  if (!filename.test(file)) throw new Error('Invalid result filename')
+  const p = path.join(root, 'results', file)
+  if (!fs.lstatSync(p).isFile()) throw new Error('Expected a plain result file')
+  const run = parseRun(file, JSON.parse(fs.readFileSync(p, 'utf8')))
+  if (
+    run.decisions?.startsWith('/') &&
+    !fs.lstatSync(path.join(root, 'public', run.decisions)).isFile()
+  )
+    throw new Error('Expected a reviewed Markdown file')
+  return run
+}
+
+export function runs(root = process.cwd()) {
+  const dir = path.join(root, 'results')
   if (!fs.existsSync(dir)) return []
+  const time = (g) => (g.finishedAt ? Date.parse(g.finishedAt) : -Infinity)
   return fs
     .readdirSync(dir)
-    .sort()
-    .reverse()
-    .map((file) => {
-      const p = path.join(dir, file)
-      if (!fs.lstatSync(p).isFile()) throw new Error('Expected a plain result file')
-      return parseRun(file, JSON.parse(fs.readFileSync(p, 'utf8')))
-    })
+    .map((file) => readRun(file, root))
+    .sort((a, b) => time(b) - time(a) || b.id.localeCompare(a.id))
 }
