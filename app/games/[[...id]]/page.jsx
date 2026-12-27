@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation'
 import { readRun, runs } from '../../runs.mjs'
 import { checks, unrankedReason } from '../../rankings.mjs'
-import { runCost, date, duration, number, gamePath } from '../../format.mjs'
+import { runCost, date, duration, number } from '../../format.mjs'
 import Gallery from '../../gallery'
+import Shelf from '../../shelf'
+import builds from '../../../pages/builds.json'
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -33,22 +35,15 @@ export default async function Game({ params }) {
         <div className="page-head">
           <small>Latest first</small>
           <h1>All games</h1>
-          <a href="/leaderboard/">Compare results →</a>
+          <p>Play in a desktop browser with WebGL 2 and a keyboard. Each test includes the source, design notes and recorded results.</p>
+          <div className="links"><a href="/leaderboard/">Compare results →</a></div>
         </div>
-        {games.map((entry) => (
-          <section className="section" key={entry.id}>
-            <small>
-              {entry.model} · {date(entry.finishedAt)}
-            </small>
-            <h2>
-              <a href={gamePath(entry)}>{entry.title}</a>
-            </h2>
-          </section>
-        ))}
+        <Shelf games={games} />
         {!games.length && <p>No games have been published yet.</p>}
       </>
     )
   }
+  const build = builds[g.id]
   const stats = [
     ['Playtest rank', unrankedReason(g, 'rank') || '#' + g.rank],
     ['Elapsed', duration(g.seconds)],
@@ -81,6 +76,8 @@ export default async function Game({ params }) {
           {g.source && <a href={g.source}>Source ↗</a>}
           {g.decisions && <a href={g.decisions}>DECISIONS.md ↗</a>}
         </div>
+        {build && <p className="game-controls">{build.controls}</p>}
+        {build?.note && <p className="game-controls">{build.note}</p>}
       </div>
       <Gallery media={g.media} title={g.title} />
       <section className="section">
@@ -143,7 +140,7 @@ export default async function Game({ params }) {
         </section>
         <section>
           <small>{g.reviewer}</small>
-          <h2>Code review</h2>
+          <h2>{g.reviewer === 'Independent review pending' ? 'Build checks' : 'Code review'}</h2>
           <p>{g.codeReview}</p>
         </section>
       </section>

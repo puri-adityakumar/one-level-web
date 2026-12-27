@@ -8,9 +8,10 @@ export default function Board({ games, full = false, hasResults = games.length >
   const [sort, setSort] = useState('place')
   const [query, setQuery] = useState('')
   const ranked = standings(games, key)
+  const pending = !full && hasResults && !ranked.some(row => row.place !== null)
   const matched = ranked.filter(
     ({ game, place }) =>
-      (full || (place !== null && place <= 5)) &&
+      (full || pending || (place !== null && place <= 5)) &&
       [game.model, game.title, game.harness, game.provider]
         .join(' ')
         .toLowerCase()
@@ -35,6 +36,7 @@ export default function Board({ games, full = false, hasResults = games.length >
       </div>
       <p className="criterion" aria-live="polite">
         {boards[key].description}
+        {pending && ' Recent attempts are shown without placements until they qualify.'}
       </p>
       {full && hasResults && (
         <div className="filters">

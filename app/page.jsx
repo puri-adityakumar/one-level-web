@@ -4,11 +4,13 @@ import { boardGames } from './rankings.mjs'
 import Board from './board'
 import Gallery from './gallery'
 import Workflow from './workflow'
+import Shelf from './shelf'
 import benchmark from '../benchmark.json'
 
 export default function Home() {
   const games = runs()
   const latest = games[0]
+  const preview = boardGames(games, true)
   return (
     <>
       <section className={'intro' + (latest?.media.length ? ' featured' : '')}>
@@ -33,17 +35,30 @@ export default function Home() {
                 <a href={gamePath(latest)}>{latest.title} ↗</a>
               </h2>
               <p>
-                {latest.model} &nbsp;·&nbsp;{' '}
+                {latest.model}
                 <time dateTime={latest.finishedAt || undefined}>
                   {date(latest.finishedAt, true)}
                 </time>
               </p>
+              <div className="links">
+                {latest.play && <a className="play" href={latest.play}>Play game ↗</a>}
+                <a href={gamePath(latest)}>View test →</a>
+              </div>
             </>
           ) : (
             <p>First game awaiting publication</p>
           )}
         </div>
       </section>
+      {games.length > 1 && (
+        <section className="section">
+          <div className="section-head">
+            <h2>More games</h2>
+            <a href="/games/">All games <span>→</span></a>
+          </div>
+          <Shelf games={games.slice(1, 4)} />
+        </section>
+      )}
       <section className="section">
         <div className="section-head">
           <h2>How it works</h2>
@@ -60,7 +75,7 @@ export default function Home() {
             All results <span>→</span>
           </a>
         </div>
-        <Board games={boardGames(games, true)} hasResults={games.length > 0} />
+        <Board games={preview.length ? preview : boardGames(games.slice(0, 5))} hasResults={games.length > 0} />
       </section>
     </>
   )

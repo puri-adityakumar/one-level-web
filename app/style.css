@@ -227,3 +227,23 @@ tbody td { font-variant-numeric: tabular-nums }
   .rank-table tbody td:nth-child(n+6) { color: var(--muted); font-size: .75rem }
   .mobile-unit { display: inline }
 }
+
+/* Published builds */
+.latest time { display: block; font-size: .88rem }
+.latest .links { margin-top: .85rem }
+.game-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr)); gap: 1.35rem }
+.page-head + .game-shelf { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.game-shelf article { overflow: hidden; border: 1.5px solid; border-radius: 14px; background: #fffdf6; display: flex; flex-direction: column }
+.game-art { display: block; border-bottom: 1.5px solid var(--ink) }
+.game-art:focus-visible { outline-offset: -4px }
+.game-art img { width: 100%; height: auto; aspect-ratio: 16/9; display: block; object-fit: cover }
+.game-info { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex: 1; flex-direction: column }
+.game-info h2 { margin: .35rem 0 .65rem; font-size: 1.9rem }
+.game-info h2 a { text-decoration: none }
+.game-info p { font-size: .96rem; margin-bottom: .9rem }
+.game-info .links { margin-top: auto; padding-top: .3rem }
+.page-head .game-controls { font-size: .92rem; margin-top: .9rem; color: var(--muted); max-width: 58rem }
+@media (max-width: 740px) {
+  .page-head + .game-shelf { grid-template-columns: minmax(0,1fr) }
+  nav { font-size: min(3.5vw,.92rem); gap: min(4vw,1rem); justify-content: space-between }
+}

@@ -1,12 +1,25 @@
 # One Level
 
+[Play the games on GitHub Pages](https://puri-adityakumar.github.io/one-level-web/) · [Browse the source archive](games/README.md)
+
 A 3D game development test for AI models. [How it works](METHOD.md) · [Current lab version](benchmark.json) · [Benchmark releases](VERSIONING.md)
 
 This is the public Next.js site. Use Node 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run check` to validate published runs and build the static site in `out/`.
 
-The site starts with an empty archive. Add one reviewed JSON file per game inside `results/`. The filename is the public run ID, using lowercase letters, digits and hyphens. See [the field definitions](app/runs.mjs). Keep missing numbers null. Link only to approved, public HTTPS locations. The source link should point to the exact public game snapshot. The optional play link opens the game separately.
+Add one reviewed JSON file per game inside `results/`. The filename is the public run ID, using lowercase letters, digits and hyphens. See [the field definitions](app/runs.mjs). Keep missing numbers null. Link only to approved, public HTTPS locations. The source link should point to the exact public game snapshot. The optional play link opens the game separately.
 
 Keep private instructions, access tokens, raw transcripts and private footage out of this repository. Review the game and its decision log for references to private material before releasing the source. No database or external service is needed to build the site.
+
+## Hosting
+
+The Next.js site exports static pages using the root package. Its game pages link out to separately hosted browser builds. For Vercel, import the repository root with the Next.js preset. No game-specific dependencies or secrets are needed.
+
+[GitHub Pages](https://puri-adityakumar.github.io/one-level-web/) hosts the playable library. The [workflow](.github/workflows/pages.yml) publishes on relevant changes to main. It checks the records and copies only the runtime files named in [the build list](pages/builds.json), along with the approved media. Do not run submitted build scripts in this workflow.
+
+1. Commit the reviewed source, then use its exact commit in the result's source and decision links.
+2. Add the run ID to the build list with a summary, controls and the complete list of runtime files and licenses. Set the play URL to `https://puri-adityakumar.github.io/one-level-web/play/<run-id>/`.
+3. Put a cover image first. Store approved media in `pages/media/` and use the corresponding Pages URLs and exact byte counts in the record. Include an explicit note about any hosting change. EBB's hosted copy closes its title menu on start and restart. Its archived runtime stays unmodified.
+4. Run `npm run check`. To inspect the standalone Pages artifact in a clean checkout, use `node scripts/pages.mjs`. It creates `.pages/` and refuses to overwrite an existing directory. Check each game under its project URL after deployment.
 
 ## Publish a run
 
@@ -53,4 +66,4 @@ The overview features the latest reviewed attempt by UTC finish time. The galler
 ]
 ~~~
 
-The website needs no database credentials or storage keys. Upload reviewed media separately. Keep playable builds on a separate origin and link to them from the game record. A draft PR in this repository is already public.
+The website needs no database credentials or storage keys. Keep playable builds on a separate origin and link to them from the game record. A draft PR in this repository is already public.

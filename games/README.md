@@ -1,5 +1,7 @@
 # Reviewed game source
 
+[Play the collection](https://puri-adityakumar.github.io/one-level-web/) · [Hosting instructions](../README.md#hosting)
+
 Each reviewed run has one folder directly under `games/`. Read the name from left to right. The lead model comes first, followed by each distinct helper model, then the run ID after `--`.
 
 These examples illustrate the naming convention.
