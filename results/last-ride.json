@@ -1,0 +1,64 @@
+{
+  "labVersion": "0.0.1",
+  "model": "Mistral 5 Flash (Preview)",
+  "harness": "Mistral Vibe CLI",
+  "harnessVersion": "3.2.9",
+  "provider": "Mistral",
+  "reasoning": "max",
+  "title": "Last Ride",
+  "setup": "Vibe ran mistral-5-0-flash in an isolated workspace with local browser tools, filtered documentation and npm access. Max was requested. The export records Max, while one internal configuration shows High. The 12-hour cutoff was not reached. Vibe listed zero prices, so the actual cost is unknown.",
+  "process": "One agent built the carnival in Three.js and synthesized the music and sound effects in the browser. It tested the climb and escape in Chromium, then widened the catwalk and added a railing to catch long jumps. Helpers were available and none were used.",
+  "stop": "The first startup stopped before inference. After a workspace fix, the game session completed normally in 174 steps.",
+  "seconds": 4998,
+  "tokens": 38201309,
+  "inputTokens": 37929378,
+  "outputTokens": 271931,
+  "reasoningTokens": null,
+  "cachedTokens": 35695616,
+  "agents": 0,
+  "peakAgents": 1,
+  "usd": null,
+  "playReview": "Human playtest pending.",
+  "reviewer": "Independent review pending",
+  "codeReview": "An automated playthrough reached the exit with zero falls and restarted. It used keyboard controls and camera steering without teleporting. Walking straight up the last flight hit a railing. Turning toward the ladder let the player climb from below the walkway. The cover image uses a separate camera position from a test run.",
+  "source": "https://github.com/puri-adityakumar/one-level-web/tree/586a7c7e3d862dbfc617b4bd83f4bc3757a3f05f/games/mistral-5.0-flash--last-ride",
+  "play": "https://puri-adityakumar.github.io/one-level-web/play/last-ride/",
+  "finishedAt": "2026-12-28T05:02:12.254Z",
+  "rank": null,
+  "media": [
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/last-ride-midway.webp",
+      "bytes": 53190,
+      "alt": "A Ferris wheel above the dark carnival stalls, with the stolen music box in hand."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/last-ride-stairs.webp",
+      "bytes": 47402,
+      "alt": "A flashlight illuminates the narrow stairs on the way up the wheel."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/last-ride-music-box.webp",
+      "bytes": 27628,
+      "alt": "The golden music box waits in the top gondola."
+    },
+    {
+      "kind": "image",
+      "src": "https://puri-adityakumar.github.io/one-level-web/media/last-ride-catwalk.webp",
+      "bytes": 32122,
+      "alt": "The maintenance sign on the catwalk after the jump."
+    }
+  ],
+  "decisions": "https://github.com/puri-adityakumar/one-level-web/blob/586a7c7e3d862dbfc617b4bd83f4bc3757a3f05f/games/mistral-5.0-flash--last-ride/DECISIONS.md",
+  "rulesVersion": "0.0.1",
+  "checks": {
+    "start": null,
+    "controls": null,
+    "goal": null,
+    "finish": null,
+    "restart": null
+  },
+  "costVerified": false
+}

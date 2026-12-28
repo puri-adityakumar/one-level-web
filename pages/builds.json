@@ -1,4 +1,13 @@
 {
+  "last-ride": {
+    "summary": "Steal the music box at the top of a Ferris wheel. When the wheel starts turning, time your jump to the escape catwalk.",
+    "controls": "WASD · Mouse or arrows to look · E to take · Space to jump · R to restart",
+    "note": "At the last railing on the stairs, turn left toward the ladder and keep moving forward. It can catch you from below the walkway.",
+    "files": [
+      "index.html", "src/main.js", "src/player.js", "src/audio.js", "src/world.js",
+      "vendor/three.core.js", "vendor/three.module.js", "vendor/THREE-LICENSE.txt"
+    ]
+  },
   "undertow": {
     "summary": "Steal the Moon Pearl and climb a shrine as the rising tide swallows each floor.",
     "controls": "WASD · Mouse · E to interact · Space to climb",
